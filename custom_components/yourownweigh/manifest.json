@@ -1,0 +1,14 @@
+{
+  "domain": "yourownweigh",
+  "name": "YourOwnWeigh",
+  "after_dependencies": ["recorder"],
+  "codeowners": ["@MatzeKitt"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/MatzeKitt/yow-ha",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/MatzeKitt/yow-ha/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

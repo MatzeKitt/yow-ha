@@ -1,0 +1,111 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to YourOwnWeigh",
+        "description": "Enter the address of your YourOwnWeigh server and its Sync API password (by default the admin password, unless a separate Sync password is set in the YOW settings).",
+        "data": {
+          "url": "Server URL",
+          "password": "Sync API password",
+          "users": "Users",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "Full URL of the YOW web app, e.g. https://yow.example.com.",
+          "password": "Used with the fixed username \"reader\".",
+          "users": "Optional. Numeric user IDs or unique three-letter names, separated by commas. More users can be added later.",
+          "verify_ssl": "Disable only for servers with a self-signed certificate."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sync API password rejected",
+        "description": "The server {url} rejected the stored password. Enter the current Sync API password.",
+        "data": {
+          "password": "Sync API password"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure YourOwnWeigh",
+        "data": {
+          "url": "Server URL",
+          "password": "Sync API password",
+          "verify_ssl": "Verify SSL certificate"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the server.",
+      "invalid_auth": "The Sync API password was rejected. Note that YOW blocks further attempts for a while after repeated failures.",
+      "invalid_url": "Invalid URL.",
+      "invalid_response": "The server did not answer like a YourOwnWeigh server. Check the URL.",
+      "redirect": "The server redirected to {location}. Enter that address (usually the https:// URL) instead.",
+      "invalid_user_ref": "Use numeric user IDs or three-letter names only.",
+      "unknown_user": "User \"{user}\" was not found.",
+      "ambiguous_user": "The name \"{user}\" matches several users. Use the numeric user ID instead.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This server is already configured.",
+      "reauth_successful": "The password was updated.",
+      "reconfigure_successful": "The configuration was updated.",
+      "wrong_server": "The URL belongs to a different server. Add it as a new integration instead."
+    }
+  },
+  "config_subentries": {
+    "user": {
+      "initiate_flow": {
+        "user": "Add user"
+      },
+      "entry_type": "User",
+      "step": {
+        "user": {
+          "title": "Add user",
+          "description": "Enter the numeric user ID or the unique three-letter name of the person, as shown in the YOW web app.",
+          "data": {
+            "user_id": "User ID or three-letter name"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Failed to connect to the server.",
+        "invalid_auth": "The Sync API password was rejected.",
+        "invalid_response": "The server sent an unexpected response.",
+        "redirect": "The server redirected the request. Reconfigure the server URL.",
+        "invalid_user_ref": "Use a numeric user ID or a three-letter name.",
+        "unknown_user": "This user was not found.",
+        "ambiguous_user": "The name matches several users. Use the numeric user ID instead.",
+        "unknown": "Unexpected error."
+      },
+      "abort": {
+        "already_configured": "This user is already added."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "weight_kg": { "name": "Weight" },
+      "fat_mass_kg": { "name": "Fat mass" },
+      "fat_ratio_pct": { "name": "Body fat" },
+      "fat_free_mass_kg": { "name": "Fat-free mass" },
+      "muscle_mass_kg": { "name": "Muscle mass" },
+      "water_mass_kg": { "name": "Water mass" },
+      "bone_mass_kg": { "name": "Bone mass" },
+      "heart_rate_bpm": { "name": "Heart rate" },
+      "visceral_fat_index": { "name": "Visceral fat index" },
+      "basal_metabolic_rate_kcal": { "name": "Basal metabolic rate" },
+      "metabolic_age_years": { "name": "Metabolic age" },
+      "pulse_wave_velocity_mps": { "name": "Pulse wave velocity" },
+      "vascular_age_years": { "name": "Vascular age" },
+      "last_measurement": { "name": "Last measurement" },
+      "last_scale": { "name": "Last scale" }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The YourOwnWeigh server rejected the Sync API password."
+    },
+    "update_failed": {
+      "message": "Error fetching readings: {error}"
+    }
+  }
+}

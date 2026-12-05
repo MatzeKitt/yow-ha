@@ -1,0 +1,111 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit YourOwnWeigh verbinden",
+        "description": "Gib die Adresse deines YourOwnWeigh-Servers und sein Sync-API-Passwort ein (standardmäßig das Admin-Passwort, sofern in den YOW-Einstellungen kein separates Sync-Passwort gesetzt ist).",
+        "data": {
+          "url": "Server-URL",
+          "password": "Sync-API-Passwort",
+          "users": "Personen",
+          "verify_ssl": "SSL-Zertifikat überprüfen"
+        },
+        "data_description": {
+          "url": "Vollständige URL der YOW-Web-App, z. B. https://yow.example.com.",
+          "password": "Wird mit dem festen Benutzernamen „reader“ verwendet.",
+          "users": "Optional. Numerische Personen-IDs oder eindeutige Kürzel aus drei Buchstaben, durch Kommas getrennt. Weitere Personen kannst du später hinzufügen.",
+          "verify_ssl": "Nur bei Servern mit selbstsigniertem Zertifikat deaktivieren."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sync-API-Passwort abgelehnt",
+        "description": "Der Server {url} hat das gespeicherte Passwort abgelehnt. Gib das aktuelle Sync-API-Passwort ein.",
+        "data": {
+          "password": "Sync-API-Passwort"
+        }
+      },
+      "reconfigure": {
+        "title": "YourOwnWeigh neu konfigurieren",
+        "data": {
+          "url": "Server-URL",
+          "password": "Sync-API-Passwort",
+          "verify_ssl": "SSL-Zertifikat überprüfen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Server fehlgeschlagen.",
+      "invalid_auth": "Das Sync-API-Passwort wurde abgelehnt. Nach wiederholten Fehlversuchen sperrt YOW weitere Versuche für eine Weile.",
+      "invalid_url": "Ungültige URL.",
+      "invalid_response": "Der Server antwortet nicht wie ein YourOwnWeigh-Server. Überprüfe die URL.",
+      "redirect": "Der Server leitet auf {location} weiter. Gib stattdessen diese Adresse ein (meist die https://-URL).",
+      "invalid_user_ref": "Verwende nur numerische Personen-IDs oder Kürzel aus drei Buchstaben.",
+      "unknown_user": "Die Person „{user}“ wurde nicht gefunden.",
+      "ambiguous_user": "Das Kürzel „{user}“ passt auf mehrere Personen. Verwende stattdessen die numerische ID.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Dieser Server ist bereits eingerichtet.",
+      "reauth_successful": "Das Passwort wurde aktualisiert.",
+      "reconfigure_successful": "Die Konfiguration wurde aktualisiert.",
+      "wrong_server": "Die URL gehört zu einem anderen Server. Füge ihn stattdessen als neue Integration hinzu."
+    }
+  },
+  "config_subentries": {
+    "user": {
+      "initiate_flow": {
+        "user": "Person hinzufügen"
+      },
+      "entry_type": "Person",
+      "step": {
+        "user": {
+          "title": "Person hinzufügen",
+          "description": "Gib die numerische ID oder das eindeutige Kürzel aus drei Buchstaben der Person ein, wie in der YOW-Web-App angezeigt.",
+          "data": {
+            "user_id": "ID oder Kürzel"
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Verbindung zum Server fehlgeschlagen.",
+        "invalid_auth": "Das Sync-API-Passwort wurde abgelehnt.",
+        "invalid_response": "Der Server hat unerwartet geantwortet.",
+        "redirect": "Der Server leitet die Anfrage weiter. Konfiguriere die Server-URL neu.",
+        "invalid_user_ref": "Verwende eine numerische ID oder ein Kürzel aus drei Buchstaben.",
+        "unknown_user": "Diese Person wurde nicht gefunden.",
+        "ambiguous_user": "Das Kürzel passt auf mehrere Personen. Verwende stattdessen die numerische ID.",
+        "unknown": "Unerwarteter Fehler."
+      },
+      "abort": {
+        "already_configured": "Diese Person wurde bereits hinzugefügt."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "weight_kg": { "name": "Gewicht" },
+      "fat_mass_kg": { "name": "Fettmasse" },
+      "fat_ratio_pct": { "name": "Körperfett" },
+      "fat_free_mass_kg": { "name": "Fettfreie Masse" },
+      "muscle_mass_kg": { "name": "Muskelmasse" },
+      "water_mass_kg": { "name": "Wassermasse" },
+      "bone_mass_kg": { "name": "Knochenmasse" },
+      "heart_rate_bpm": { "name": "Herzfrequenz" },
+      "visceral_fat_index": { "name": "Viszeralfett-Index" },
+      "basal_metabolic_rate_kcal": { "name": "Grundumsatz" },
+      "metabolic_age_years": { "name": "Stoffwechselalter" },
+      "pulse_wave_velocity_mps": { "name": "Pulswellengeschwindigkeit" },
+      "vascular_age_years": { "name": "Gefäßalter" },
+      "last_measurement": { "name": "Letzte Messung" },
+      "last_scale": { "name": "Letzte Waage" }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Der YourOwnWeigh-Server hat das Sync-API-Passwort abgelehnt."
+    },
+    "update_failed": {
+      "message": "Fehler beim Abrufen der Messwerte: {error}"
+    }
+  }
+}

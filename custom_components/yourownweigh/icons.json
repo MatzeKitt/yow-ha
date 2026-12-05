@@ -1,0 +1,21 @@
+{
+  "entity": {
+    "sensor": {
+      "weight_kg": { "default": "mdi:scale-bathroom" },
+      "fat_mass_kg": { "default": "mdi:human" },
+      "fat_ratio_pct": { "default": "mdi:percent" },
+      "fat_free_mass_kg": { "default": "mdi:human" },
+      "muscle_mass_kg": { "default": "mdi:arm-flex" },
+      "water_mass_kg": { "default": "mdi:water" },
+      "bone_mass_kg": { "default": "mdi:bone" },
+      "heart_rate_bpm": { "default": "mdi:heart-pulse" },
+      "visceral_fat_index": { "default": "mdi:stomach" },
+      "basal_metabolic_rate_kcal": { "default": "mdi:fire" },
+      "metabolic_age_years": { "default": "mdi:calendar-account" },
+      "pulse_wave_velocity_mps": { "default": "mdi:heart-flash" },
+      "vascular_age_years": { "default": "mdi:calendar-heart" },
+      "last_measurement": { "default": "mdi:clock-outline" },
+      "last_scale": { "default": "mdi:scale-bathroom" }
+    }
+  }
+}
