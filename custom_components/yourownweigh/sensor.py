@@ -40,7 +40,7 @@ def _mass(key: str) -> SensorEntityDescription:
         device_class=SensorDeviceClass.WEIGHT,
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=UnitOfMass.KILOGRAMS,
-        suggested_display_precision=1,
+        suggested_display_precision=2,
     )
 
 
@@ -55,7 +55,7 @@ METRIC_SENSORS: dict[str, SensorEntityDescription] = {
             translation_key="fat_ratio_pct",
             state_class=SensorStateClass.MEASUREMENT,
             native_unit_of_measurement=PERCENTAGE,
-            suggested_display_precision=1,
+            suggested_display_precision=2,
         ),
         _mass("fat_free_mass_kg"),
         _mass("muscle_mass_kg"),
@@ -95,7 +95,7 @@ METRIC_SENSORS: dict[str, SensorEntityDescription] = {
             device_class=SensorDeviceClass.SPEED,
             state_class=SensorStateClass.MEASUREMENT,
             native_unit_of_measurement=UnitOfSpeed.METERS_PER_SECOND,
-            suggested_display_precision=1,
+            suggested_display_precision=2,
         ),
         SensorEntityDescription(
             key="vascular_age_years",
