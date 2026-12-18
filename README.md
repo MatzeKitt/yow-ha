@@ -114,6 +114,10 @@ python3.13 -m venv .venv
 [MIT](LICENSE). This code was written with AI assistance; do whatever you
 like with it.
 
+The icon in `custom_components/yourownweigh/brand/` is the smiling-scale
+artwork of [YourOwnWeigh](https://github.com/TomAnthony/YourOwnWeigh)
+(`design/app-icon/`), which is MIT licensed.
+
 ## Disclaimer
 
 This project is not affiliated with YourOwnWeigh or Withings. Withings is a
