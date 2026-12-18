@@ -42,11 +42,17 @@ changes users or talks to your scales.
 
 ## Installation
 
-### HACS
+### Marketplace (HACS)
 
-1. In HACS, open the menu, choose **Custom repositories**, and add
+1. Go to **Settings → Marketplace** in your Home Assistant.
+1. Click on the three vertical dots menu on the upper right corner, choose **Custom repositories**, and add
    `https://github.com/MatzeKitt/yow-ha` with the type **Integration**.
-2. Install **YourOwnWeigh** and restart Home Assistant.
+1. Install **YourOwnWeigh**.
+1. Restart Home Assistant.
+
+If you use Home Assistant OS (HAOS), you can also use the following button to replace the two first steps:
+
+[![Add Repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FMatzeKitt%2Fyow-ha)
 
 ### Manual
 
