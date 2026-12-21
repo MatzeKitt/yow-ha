@@ -55,12 +55,17 @@ class YowResponseError(YowError):
     """The server answered with something that is not a valid API response."""
 
 
+class YowNotSupportedError(YowError):
+    """The server does not offer the requested endpoint (older YOW version)."""
+
+
 @dataclass(frozen=True, slots=True)
 class YowUser:
     """A household user as returned by the API."""
 
     id: int
     name: str
+    short_name: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -201,6 +206,35 @@ class YowClient:
             return
         # A 200 for the probe user would mean something other than YOW answers.
         raise YowResponseError("Server does not behave like a YourOwnWeigh server")
+
+    async def async_get_users(self) -> list[YowUser]:
+        """Return the active users the credentials can see.
+
+        ``GET /api/users`` exists since YOW v0.6. Older servers do not route it
+        (the request ends up at the web UI, which redirects to its login page),
+        so anything but an authentication or connection error is reported as
+        ``YowNotSupportedError``. Validate the credentials first: a redirect
+        then cannot be an HTTP to HTTPS redirect of the whole server.
+        """
+        try:
+            payload = await self._get("/api/users", {})
+            users = [
+                YowUser(
+                    id=int(user["id"]),
+                    name=str(user["name"]),
+                    short_name=str(user["short_name"])
+                    if user.get("short_name")
+                    else None,
+                )
+                for user in payload["users"]
+            ]
+        except (YowAuthError, YowConnectionError):
+            raise
+        except (YowError, KeyError, TypeError, ValueError, AttributeError) as err:
+            raise YowNotSupportedError(
+                f"Server does not support listing users: {err!r}"
+            ) from err
+        return users
 
     async def async_get_user(self, user_ref: str | int) -> YowUser:
         """Resolve a numeric user ID or three-letter name."""

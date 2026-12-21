@@ -7,14 +7,29 @@
         "data": {
           "url": "Server URL",
           "password": "Sync API password",
-          "users": "Users",
           "verify_ssl": "Verify SSL certificate"
         },
         "data_description": {
           "url": "Full URL of the YOW web app, e.g. https://yow.example.com.",
           "password": "Used with the fixed username \"reader\".",
-          "users": "Optional. Numeric user IDs or unique three-letter names, separated by commas. More users can be added later.",
           "verify_ssl": "Disable only for servers with a self-signed certificate."
+        }
+      },
+      "select_users": {
+        "title": "Select users",
+        "description": "Choose the people to add. More users can be added later with **Add user**.",
+        "data": {
+          "users": "Users"
+        }
+      },
+      "manual_users": {
+        "title": "Add users",
+        "description": "This server cannot list its users (YourOwnWeigh before v0.6), so enter them manually. More users can be added later with **Add user**.",
+        "data": {
+          "users": "Users"
+        },
+        "data_description": {
+          "users": "Optional. Numeric user IDs or unique three-letter names, separated by commas."
         }
       },
       "reauth_confirm": {
@@ -58,9 +73,16 @@
       },
       "entry_type": "User",
       "step": {
-        "user": {
+        "select": {
           "title": "Add user",
-          "description": "Enter the numeric user ID or the unique three-letter name of the person, as shown in the YOW web app.",
+          "description": "Choose the person to add.",
+          "data": {
+            "user_id": "User"
+          }
+        },
+        "manual": {
+          "title": "Add user",
+          "description": "This server cannot list its users (YourOwnWeigh before v0.6). Enter the numeric user ID or the unique three-letter name of the person, as shown in the YOW web app.",
           "data": {
             "user_id": "User ID or three-letter name"
           }
@@ -77,7 +99,11 @@
         "unknown": "Unexpected error."
       },
       "abort": {
-        "already_configured": "This user is already added."
+        "already_configured": "This user is already added.",
+        "no_users_available": "All users of the server have already been added.",
+        "cannot_connect": "Failed to connect to the server.",
+        "invalid_auth": "The Sync API password was rejected.",
+        "unknown": "Unexpected error."
       }
     }
   },
