@@ -7,14 +7,29 @@
         "data": {
           "url": "Server-URL",
           "password": "Sync-API-Passwort",
-          "users": "Personen",
           "verify_ssl": "SSL-Zertifikat überprüfen"
         },
         "data_description": {
           "url": "Vollständige URL der YOW-Web-App, z. B. https://yow.example.com.",
           "password": "Wird mit dem festen Benutzernamen „reader“ verwendet.",
-          "users": "Optional. Numerische Personen-IDs oder eindeutige Kürzel aus drei Buchstaben, durch Kommas getrennt. Weitere Personen kannst du später hinzufügen.",
           "verify_ssl": "Nur bei Servern mit selbstsigniertem Zertifikat deaktivieren."
+        }
+      },
+      "select_users": {
+        "title": "Personen auswählen",
+        "description": "Wähle die Personen aus, die du hinzufügen möchtest. Weitere Personen kannst du später über **Person hinzufügen** ergänzen.",
+        "data": {
+          "users": "Personen"
+        }
+      },
+      "manual_users": {
+        "title": "Personen hinzufügen",
+        "description": "Dieser Server kann seine Personen nicht auflisten (YourOwnWeigh vor v0.6), daher gib sie bitte manuell ein. Weitere Personen kannst du später über **Person hinzufügen** ergänzen.",
+        "data": {
+          "users": "Personen"
+        },
+        "data_description": {
+          "users": "Optional. Numerische Personen-IDs oder eindeutige Kürzel aus drei Buchstaben, durch Kommas getrennt."
         }
       },
       "reauth_confirm": {
@@ -58,9 +73,16 @@
       },
       "entry_type": "Person",
       "step": {
-        "user": {
+        "select": {
           "title": "Person hinzufügen",
-          "description": "Gib die numerische ID oder das eindeutige Kürzel aus drei Buchstaben der Person ein, wie in der YOW-Web-App angezeigt.",
+          "description": "Wähle die Person aus, die du hinzufügen möchtest.",
+          "data": {
+            "user_id": "Person"
+          }
+        },
+        "manual": {
+          "title": "Person hinzufügen",
+          "description": "Dieser Server kann seine Personen nicht auflisten (YourOwnWeigh vor v0.6). Gib die numerische ID oder das eindeutige Kürzel aus drei Buchstaben der Person ein, wie in der YOW-Web-App angezeigt.",
           "data": {
             "user_id": "ID oder Kürzel"
           }
@@ -77,7 +99,11 @@
         "unknown": "Unerwarteter Fehler."
       },
       "abort": {
-        "already_configured": "Diese Person wurde bereits hinzugefügt."
+        "already_configured": "Diese Person wurde bereits hinzugefügt.",
+        "no_users_available": "Alle Personen des Servers wurden bereits hinzugefügt.",
+        "cannot_connect": "Verbindung zum Server fehlgeschlagen.",
+        "invalid_auth": "Das Sync-API-Passwort wurde abgelehnt.",
+        "unknown": "Unerwarteter Fehler."
       }
     }
   },

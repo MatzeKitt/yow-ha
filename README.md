@@ -63,12 +63,13 @@ your Home Assistant configuration and restart Home Assistant.
 
 1. **Settings → Devices & services → Add integration → YourOwnWeigh**.
 2. Enter the server URL (for example `https://yow.example.com`) and the Sync API
-   password. Optionally list the people to add right away, separated by commas.
-3. Add more people later with **Add user** on the integration's page.
+   password.
+3. Select the people to add right away from the list the server provides.
+4. Add more people later with **Add user** on the integration's page.
 
-People are identified by their numeric user ID or their unique three-letter
-name from the YOW web app. The API has no way to list users, so they cannot be
-discovered automatically.
+The list of people requires YourOwnWeigh v0.6 or later. Older servers cannot
+list their users, so the setup asks for them instead: enter their numeric user
+IDs or unique three-letter names from the YOW web app, separated by commas.
 
 If the server redirects (for example from `http://` to `https://`), the setup
 asks for the final address, since credentials are not forwarded across
