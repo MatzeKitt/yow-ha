@@ -1,6 +1,6 @@
 [project]
 name = "yourownweigh-homeassistant"
-version = "0.2.0"
+version = "0.3.0"
 description = "Home Assistant integration for YourOwnWeigh"
 requires-python = ">=3.13"
 
